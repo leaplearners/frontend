@@ -22,7 +22,6 @@ type TableMetricsProps = {
   userData: any[];
   setSelectedUser: (id: string) => void;
   setStep: (step: number) => void;
-  setShowTutorModal: (show: boolean) => void;
   uniqueYears: string[];
 };
 
@@ -31,7 +30,6 @@ function TableMetrics({
   userData: _userData,
   setSelectedUser,
   setStep,
-  setShowTutorModal,
   uniqueYears,
 }: TableMetricsProps) {
   const [search, setSearch] = useState("");
@@ -262,17 +260,9 @@ function TableMetrics({
                               {child.assignedTutorName}
                             </Button>
                           ) : (
-                            <Button
-                              variant="ghost"
-                              size="sm"
-                              className="text-primaryBlue p-1 text-xs font-medium hover:text-blue-700"
-                              onClick={() => {
-                                setSelectedUser(child.id);
-                                setShowTutorModal(true);
-                              }}
-                            >
-                              Assign Tutor
-                            </Button>
+                            <span className="text-gray-500 text-xs">
+                              No tutor assigned
+                            </span>
                           )}
                         </div>
                       ))}
